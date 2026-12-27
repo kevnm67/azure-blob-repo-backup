@@ -1,0 +1,21 @@
+direction: right
+
+runner: GitHub Actions runner {
+  checkout: actions/checkout
+  login: azure/login (OIDC)
+  action: backup.py {
+    tooltip: validates inputs, builds bundles
+  }
+  azcopy: azcopy
+  checkout -> action: files or git history
+  login -> azcopy: az CLI session
+  action -> azcopy: sync or copy
+}
+
+entra: Microsoft Entra ID
+blob: Azure Blob Storage {
+  container: container / owner/repo
+}
+
+runner.login -> entra: federated token
+runner.azcopy -> blob.container: HTTPS

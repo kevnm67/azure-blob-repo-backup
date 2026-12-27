@@ -1,0 +1,26 @@
+# Weekly, grouped, bounded. Never use a daily interval and never omit open-pull-requests-limit.
+# Add one block per ecosystem this repo uses (pip, npm, gomod, nuget, terraform, swift) and keep majors ungrouped.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      github-actions-minor-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      pip:
+        patterns: ["*"]
