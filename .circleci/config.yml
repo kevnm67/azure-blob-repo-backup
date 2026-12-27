@@ -1,0 +1,41 @@
+version: 2.1
+
+orbs:
+  qlty: qltysh/qlty-orb@0.1.2
+
+executors:
+  python_azurite:
+    docker:
+      - image: cimg/python:3.13
+        environment:
+          AZURITE_BLOB_ENDPOINT: http://127.0.0.1:10000/devstoreaccount1
+      - image: mcr.microsoft.com/azure-storage/azurite@sha256:c26024d62bf4a5b88a40968afd217234c00e1fc9a4790dc6105d1ca7979f6eec
+        command: [azurite-blob, --blobHost, 0.0.0.0, --skipApiVersionCheck]
+    resource_class: small
+
+jobs:
+  # small executor, about 1 minute per run.
+  test:
+    executor: python_azurite
+    steps:
+      - checkout
+      - run:
+          name: Install azcopy
+          command: ./scripts/ci/install_azcopy.sh
+      - run:
+          name: Put azcopy on PATH
+          command: echo 'export PATH="$HOME/.local/bin:$PATH"' >>"$BASH_ENV"
+      - run:
+          name: Lint and test
+          command: make gates
+          no_output_timeout: 5m
+      - qlty/coverage_publish:
+          files: coverage.lcov
+      - store_test_results:
+          path: test-results
+
+workflows:
+  test:
+    jobs:
+      - test:
+          context: qlty_coverage

@@ -1,0 +1,48 @@
+# Runs the action itself (uses: ./) against the Azurite emulator. Free on a public repository.
+name: Action end to end
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: azurite
+        run: ./scripts/ci/e2e_setup.sh
+      - name: Mirror files
+        uses: ./
+        with:
+          account-name: devstoreaccount1
+          container: e2e
+          destination-prefix: files
+          delete-extraneous: "true"
+          sas-token: ${{ steps.azurite.outputs.sas }}
+          endpoint: http://127.0.0.1:10000/devstoreaccount1
+      - name: Upload bundle
+        uses: ./
+        with:
+          account-name: devstoreaccount1
+          container: e2e
+          destination-prefix: bundle
+          mode: bundle
+          sas-token: ${{ steps.azurite.outputs.sas }}
+          endpoint: http://127.0.0.1:10000/devstoreaccount1
+      - name: Verify blobs
+        env:
+          SAS: ${{ steps.azurite.outputs.sas }}
+        run: python3 scripts/ci/e2e.py verify

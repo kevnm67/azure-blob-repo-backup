@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.coverage
+coverage.lcov
+test-results/
+.DS_Store
+.env

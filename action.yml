@@ -1,0 +1,64 @@
+name: Azure Blob Repository Backup
+description: Mirror a repository's files, or bundle its full Git history, to Azure Blob Storage
+author: kevnm67
+branding:
+  icon: upload-cloud
+  color: blue
+
+inputs:
+  account-name:
+    description: Storage account name.
+    required: true
+  container:
+    description: Blob container. It must already exist.
+    required: true
+  destination-prefix:
+    description: Path inside the container. Use "/" for the container root.
+    required: false
+    default: ${{ github.repository }}
+  source:
+    description: Directory to back up, relative to the workspace.
+    required: false
+    default: .
+  mode:
+    description: '"files" mirrors the working tree without .git; "bundle" uploads a git bundle of all branches and tags.'
+    required: false
+    default: files
+  delete-extraneous:
+    description: 'files mode only: "true" deletes blobs under the prefix that are not in the source.'
+    required: false
+    default: "false"
+  bundle-name:
+    description: 'bundle mode only: blob name of the bundle.'
+    required: false
+    default: repository.bundle
+  sas-token:
+    description: SAS token. Leave empty to use the azure/login (OIDC) session.
+    required: false
+    default: ""
+  endpoint:
+    description: Blob service URL, for sovereign clouds. Defaults to https://<account-name>.blob.core.windows.net
+    required: false
+    default: ""
+
+outputs:
+  destination:
+    description: URL of the backup, without any token.
+    value: ${{ steps.backup.outputs.destination }}
+
+runs:
+  using: composite
+  steps:
+    - id: backup
+      shell: bash
+      env:
+        BACKUP_ACCOUNT_NAME: ${{ inputs.account-name }}
+        BACKUP_CONTAINER: ${{ inputs.container }}
+        BACKUP_DESTINATION_PREFIX: ${{ inputs.destination-prefix }}
+        BACKUP_SOURCE: ${{ inputs.source }}
+        BACKUP_MODE: ${{ inputs.mode }}
+        BACKUP_DELETE_EXTRANEOUS: ${{ inputs.delete-extraneous }}
+        BACKUP_BUNDLE_NAME: ${{ inputs.bundle-name }}
+        BACKUP_SAS_TOKEN: ${{ inputs.sas-token }}
+        BACKUP_ENDPOINT: ${{ inputs.endpoint }}
+      run: python3 "$GITHUB_ACTION_PATH/src/backup.py"
