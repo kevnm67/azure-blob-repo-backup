@@ -133,6 +133,15 @@ def test_empty_source_is_refused(env, tmp_path, capsys):
     assert "no files" in capsys.readouterr().out
 
 
+def test_symlinks_do_not_count_as_files(tmp_path):
+    source = tmp_path / "source"
+    source.mkdir()
+    (source / "link").symlink_to(tmp_path / "elsewhere")
+    assert not backup.has_files(source)
+    (source / "real.txt").write_text("x")
+    assert backup.has_files(source)
+
+
 def test_bundle_restores_all_branches_and_tags(tmp_path):
     origin, clone, work = tmp_path / "origin", tmp_path / "clone", tmp_path / "work"
     for path in (origin, work):

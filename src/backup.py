@@ -143,10 +143,10 @@ def redact(text: str, sas_token: str) -> str:
 
 
 def has_files(source: Path) -> bool:
-    """True when there is something to upload outside .git."""
-    for _, dirs, files in os.walk(source):
+    """True when there is something to upload: a regular file outside .git (azcopy skips symlinks)."""
+    for folder, dirs, files in os.walk(source):
         dirs[:] = [d for d in dirs if d != ".git"]
-        if any(name != ".git" for name in files):
+        if any(name != ".git" and not os.path.islink(os.path.join(folder, name)) for name in files):
             return True
     return False
 
