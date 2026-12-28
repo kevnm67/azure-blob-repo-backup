@@ -49,9 +49,15 @@ outputs:
 runs:
   using: composite
   steps:
+    - id: python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.15"
+        update-environment: false # leave the caller's PATH and python as they are
     - id: backup
       shell: bash
       env:
+        BACKUP_PYTHON: ${{ steps.python.outputs.python-path }}
         BACKUP_ACCOUNT_NAME: ${{ inputs.account-name }}
         BACKUP_CONTAINER: ${{ inputs.container }}
         BACKUP_DESTINATION_PREFIX: ${{ inputs.destination-prefix }}
@@ -61,4 +67,4 @@ runs:
         BACKUP_BUNDLE_NAME: ${{ inputs.bundle-name }}
         BACKUP_SAS_TOKEN: ${{ inputs.sas-token }}
         BACKUP_ENDPOINT: ${{ inputs.endpoint }}
-      run: python3 "$GITHUB_ACTION_PATH/src/backup.py"
+      run: '"$BACKUP_PYTHON" "$GITHUB_ACTION_PATH/src/backup.py"'

@@ -20,7 +20,7 @@ def setup() -> None:
         try:
             request(ENDPOINT, CONTAINER, sas, "PUT", restype="container")
             break
-        except (urllib.error.URLError, ConnectionError):
+        except urllib.error.URLError, ConnectionError:
             if attempt == 29:
                 raise
             time.sleep(1)

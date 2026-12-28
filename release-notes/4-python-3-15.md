@@ -1,0 +1,1 @@
+The action now runs on Python 3.15, which it installs itself, instead of whatever Python the runner has. Your job's own Python is unchanged. Nothing to change on your side; a self-hosted runner must be able to download Python through actions/setup-python.
