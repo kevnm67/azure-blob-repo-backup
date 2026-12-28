@@ -3,7 +3,6 @@
 import os
 import sys
 import time
-import urllib.error
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tests"))
@@ -20,7 +19,7 @@ def setup() -> None:
         try:
             request(ENDPOINT, CONTAINER, sas, "PUT", restype="container")
             break
-        except urllib.error.URLError, ConnectionError:
+        except OSError:  # URLError and ConnectionError
             if attempt == 29:
                 raise
             time.sleep(1)
