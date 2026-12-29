@@ -1,6 +1,8 @@
 # Azure Blob Repository Backup
 
 [![CircleCI](https://dl.circleci.com/status-badge/img/gh/kevnm67/azure-blob-repo-backup/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/kevnm67/azure-blob-repo-backup/tree/main)
+[![Coverage](https://qlty.sh/badges/3bef122e-c41e-4001-b52a-f47273f44e4a/coverage.svg)](https://qlty.sh/gh/kevnm67/projects/azure-blob-repo-backup)
+[![Maintainability](https://qlty.sh/badges/3bef122e-c41e-4001-b52a-f47273f44e4a/maintainability.svg)](https://qlty.sh/gh/kevnm67/projects/azure-blob-repo-backup)
 
 A GitHub Action that backs up a repository to Azure Blob Storage, signing in with OpenID Connect instead of stored keys.
 
@@ -15,6 +17,8 @@ A GitHub Action that backs up a repository to Azure Blob Storage, signing in wit
 - [Testing](#testing)
 - [Architecture](#architecture)
 - [Credit and license](#credit-and-license)
+
+More detail for contributors is in the [wiki](https://github.com/kevnm67/azure-blob-repo-backup/wiki), including [DevOps onboarding](https://github.com/kevnm67/azure-blob-repo-backup/wiki/DevOps-Onboarding).
 
 ## Usage
 
@@ -123,7 +127,9 @@ Not tested against real Azure: OIDC sign-in through `azure/login`, role assignme
 
 ## Architecture
 
-![azure-blob-repo-backup architecture](docs/architecture/azure-blob-repo-backup-architecture-dark.svg)
+[![azure-blob-repo-backup architecture](docs/architecture/azure-blob-repo-backup-architecture-dark.svg)](docs/architecture/azure-blob-repo-backup-architecture-dark.svg)
+
+*Click diagram to open full size.*
 
 Source: [`docs/architecture/azure-blob-repo-backup-architecture.d2`](docs/architecture/azure-blob-repo-backup-architecture.d2).
 

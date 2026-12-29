@@ -31,6 +31,7 @@ jobs:
           no_output_timeout: 5m
       - qlty/coverage_publish:
           files: coverage.lcov
+          skip_errors: false
       - store_test_results:
           path: test-results
 
@@ -38,4 +39,4 @@ workflows:
   test:
     jobs:
       - test:
-          context: qlty_coverage
+          context: qlty-credentials
