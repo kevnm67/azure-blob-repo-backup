@@ -56,7 +56,7 @@ jobs:
 
 For a supply-chain-safe setup, pin every action to a commit SHA.
 
-The runner needs `python3` (3.9 or newer), `git` and `azcopy` on `PATH`. GitHub-hosted Ubuntu runners have all three.
+The action installs Python 3.15 itself with `actions/setup-python`, without changing your job's `python`. The runner needs `git` and `azcopy` on `PATH`; GitHub-hosted Ubuntu runners have both.
 
 ## Azure setup and permissions
 

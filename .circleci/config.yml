@@ -6,7 +6,7 @@ orbs:
 executors:
   python_azurite:
     docker:
-      - image: cimg/python:3.13
+      - image: cimg/python:3.15
         environment:
           AZURITE_BLOB_ENDPOINT: http://127.0.0.1:10000/devstoreaccount1
       - image: mcr.microsoft.com/azure-storage/azurite@sha256:c26024d62bf4a5b88a40968afd217234c00e1fc9a4790dc6105d1ca7979f6eec

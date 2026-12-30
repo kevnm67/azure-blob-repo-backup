@@ -1,7 +1,7 @@
 [project]
 name = "azure-blob-repo-backup"
 version = "0.0.0"
-requires-python = ">=3.11"
+requires-python = ">=3.15"
 
 [tool.ruff]
 line-length = 120
